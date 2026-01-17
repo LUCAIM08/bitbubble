@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap');
+
+html, body {
+    width: 100%; height: 100%; margin: 0; padding: 0;
+    background: #020617; overflow: hidden;
+    font-family: 'JetBrains Mono', monospace; color: #fff;
+}
+
+body::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at center, #1e1b4b 0%, #020617 100%);
+    animation: breathe 10s infinite ease-in-out; pointer-events: none; z-index: 1;
+}
+
+@keyframes breathe {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+canvas { display: block; width: 100vw !important; height: 100vh !important; position: relative; z-index: 10; }
+
+#ui-layer { position: absolute; top: 40px; left: 40px; z-index: 20; pointer-events: none; }
+
+.title-wrap { display: flex; align-items: baseline; gap: 12px; }
+
+.brand-name {
+    font-size: 32px; font-weight: 800; letter-spacing: -1.5px; text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.6), 0 0 30px rgba(59, 130, 246, 0.2);
+}
+
+.status-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; font-size: 10px; font-weight: 800; transform: translateY(-8px); }
+.tag-live { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+.tag-paused { background: rgba(148, 163, 184, 0.1); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+.dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.2); } }
+
+#notification-container { position: absolute; top: 150px; left: 40px; z-index: 100; display: flex; flex-direction: column; gap: 12px; }
+
+.notif {
+    background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 20px; border-radius: 8px; display: flex; align-items: center; gap: 20px; min-width: 280px;
+    animation: smoothIn 4.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.notif-buy { border-left: 4px solid #22c55e; }
+.notif-sell { border-left: 4px solid #ef4444; }
+.notif-system { border-left: 4px solid #3b82f6; }
+
+@keyframes smoothIn {
+    0% { opacity: 0; transform: translateX(-20px); }
+    10% { opacity: 1; transform: translateX(0); }
+    90% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(-10px); }
+}
+
+.leaderboards-container { position: absolute; top: 40px; right: 40px; z-index: 20; display: flex; flex-direction: column; gap: 20px; }
+.leaderboard { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px); padding: 20px; border: 1px solid rgba(30, 41, 59, 0.5); border-radius: 12px; min-width: 240px; }
+.leaderboard h2 { margin: 0 0 15px 0; font-size: 10px; color: #94a3b8; letter-spacing: 2px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px; }
+.entry { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 10px; }
+.entry span:last-child { font-weight: 800; text-shadow: 0 0 8px currentColor; }
+
+.volume-control { pointer-events: all; margin-top: 25px; display: flex; align-items: center; gap: 10px; font-size: 9px; color: #475569; }
+#volume-slider { width: 80px; height: 2px; appearance: none; background: #1e293b; outline: none; }
+#volume-slider::-webkit-slider-thumb { appearance: none; width: 10px; height: 10px; background: #3b82f6; border-radius: 50%; cursor: pointer; }
+
+#footer { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #475569; z-index: 20; }
+#footer a { color: #3b82f6; text-decoration: none; }
+
+#custom-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #fff;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    line-height: 1.4;
+}
+
+#custom-tooltip b {
+    color: #3b82f6;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+}
+
+/* Stile per le scritte interne al tooltip */
+.tooltip-row { display: flex; justify-content: space-between; gap: 15px; }

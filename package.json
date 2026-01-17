@@ -1,0 +1,9 @@
+{
+  "name": "crypto-bubbles",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.17.0"
+  }
+}

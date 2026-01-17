@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitBubble | BTC / USDT Real-time</title>
+    <link rel="icon" type="image/png" href="icon.png"> 
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="youtube-player"></div>
+    <div id="custom-tooltip"></div>
+
+    <div id="ui-layer">
+        <div class="title-wrap">
+            <span class="brand-name">BITBUBBLE</span>
+            <div id="status-tag" class="status-tag tag-live">
+                <div class="dot"></div>
+                <span id="status-text">LIVE</span>
+            </div>
+        </div>
+        <div class="subtitle">BITCOIN / USDT REAL-TIME FEED</div>
+        
+        <div class="volume-control">
+            <span>VOL</span>
+            <input type="range" id="volume-slider" min="0" max="100" value="25">
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+
+    <div class="leaderboards-container">
+        <div id="l-old" class="leaderboard"></div>
+        <div id="l-high" class="leaderboard"></div>
+    </div>
+
+    <canvas id="chart"></canvas>
+
+    <div id="footer">
+        Made with ❤️ by <a href="https://itslucaa.is-a.dev" target="_blank">ItsLucaa</a>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
